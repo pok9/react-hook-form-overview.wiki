@@ -43,3 +43,7 @@ export default function App() {
   )
 }
 ```
+# React Web Video Tutorial
+บทเรียนวิดีโอนี้แสดงการใช้งานพื้นฐานและแนวคิดของ React Hook Form
+[![React Hook Form - Get Started](https://github.com/pok9/react-hook-form-overview/assets/47868032/1f3f62c8-5cea-4252-bbda-15c6141c1350)](https://www.youtube.com/watch?v=RkXv4AXXC_4)
+
