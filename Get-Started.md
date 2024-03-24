@@ -28,7 +28,7 @@ export default function App() {
   console.log(watch("example")) // ติดตามค่าอินพุตโดยการส่งชื่อของมัน
 
   return (
-    /* "handleSubmit" จะตรวจสอบความถูกต้องของอินพุตของคุณก่อนที่จะเรียกใช้ "onSubmit" /
+    /* "handleSubmit" จะตรวจสอบความถูกต้องของอินพุตของคุณก่อนที่จะเรียกใช้ "onSubmit" */
     <form onSubmit={handleSubmit(onSubmit)}>
       {/* ลงทะเบียนอินพุตของคุณเข้ากับ hook โดยการเรียกใช้ฟังก์ชัน "register" */}
       <input defaultValue="test" {...register("example")} />
