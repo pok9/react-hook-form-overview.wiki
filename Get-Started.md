@@ -25,17 +25,17 @@ export default function App() {
   } = useForm<Inputs>()
   const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data)
 
-  console.log(watch("example")) // watch input value by passing the name of it
+  console.log(watch("example")) // ติดตามค่าอินพุตโดยการส่งชื่อของมัน
 
   return (
-    /* "handleSubmit" will validate your inputs before invoking "onSubmit" */
+    /* "handleSubmit" จะตรวจสอบความถูกต้องของอินพุตของคุณก่อนที่จะเรียกใช้ "onSubmit" /
     <form onSubmit={handleSubmit(onSubmit)}>
-      {/* register your input into the hook by invoking the "register" function */}
+      {/* ลงทะเบียนอินพุตของคุณเข้ากับ hook โดยการเรียกใช้ฟังก์ชัน "register" */}
       <input defaultValue="test" {...register("example")} />
 
-      {/* include validation with required or other standard HTML validation rules */}
+      {/* รวมการตรวจสอบความถูกต้องพร้อมกับ required หรือกฎการตรวจสอบความถูกต้องตามมาตรฐาน HTML อื่นๆ */}
       <input {...register("exampleRequired", { required: true })} />
-      {/* errors will return when field validation fails  */}
+      {/* errors จะถูกคืนกลับเมื่อการตรวจสอบความถูกต้องของฟิลด์ล้มเหลว */}
       {errors.exampleRequired && <span>This field is required</span>}
 
       <input type="submit" />
@@ -152,7 +152,7 @@ type InputProps = {
 }
 
 
-// The following component is an example of your existing Input Component
+// คอมโพเนนต์ต่อไปนี้เป็นตัวอย่างของคอมโพเนนต์อินพุตที่มีอยู่ของคุณ
 const Input = ({ label, register, required }: InputProps) => (
   <>
     <label>{label}</label>
@@ -161,7 +161,7 @@ const Input = ({ label, register, required }: InputProps) => (
 )
 
 
-// you can use React.forwardRef to pass the ref too
+// คุณสามารถใช้ React.forwardRef เพื่อส่ง ref ไปด้วย
 const Select = React.forwardRef<
   HTMLSelectElement,
   { label: string } & ReturnType<UseFormRegister<IFormValues>>
@@ -348,7 +348,7 @@ export default function App(props) {
       lastName: "",
     },
   })
-  // Submit your data into Redux store
+  // ส่งข้อมูลของคุณเข้าไปใน Redux store
   const onSubmit = (data) => props.updateAction(data)
 
 
@@ -362,7 +362,7 @@ export default function App(props) {
 }
 
 
-// Connect your component with redux
+// เชื่อมต่อคอมโพเนนต์ของคุณกับ redux
 connect(
   ({ firstName, lastName }) => ({ firstName, lastName }),
   updateAction
@@ -378,8 +378,8 @@ function App() {
 
   return (
     <Form
-      action="/api/save" // Send post request with the FormData
-      // encType={'application/json'} you can also switch to json object
+      action="/api/save" // ส่งคำขอ post พร้อมกับ FormData
+      // encType={'application/json'} คุณยังสามารถเปลี่ยนไปใช้ object json
       onSuccess={() => {
         alert("Your application is updated.")
       }}
@@ -568,7 +568,7 @@ export default function App() {
     formState: { errors },
   } = useForm<FormData>()
   const onSubmit = handleSubmit((data) => console.log(data))
-  // firstName and lastName will have correct type
+  // firstName และ lastName จะมีประเภทที่ถูกต้อง
 
 
   return (
@@ -581,8 +581,8 @@ export default function App() {
         type="button"
         onClick={() => {
           setValue("lastName", "luo") // ✅
-          setValue("firstName", true) // ❌: true is not string
-          errors.bill // ❌: property bill does not exist
+          setValue("firstName", true) // ❌: true ไม่ใช่สตริง
+          errors.bill // ❌: ไม่มีคุณสมบัติ bill
         }}
       >
         SetValue
